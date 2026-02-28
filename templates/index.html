@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --bg-color: #f0f2f5;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            padding-bottom: 50px;
+        }
+
+        .survey-wrapper {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 15px;
+        }
+
+        .survey-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .survey-header h1 {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .question-card {
+            background: #fff;
+            border: none;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            transition: transform 0.2s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(67, 97, 238, 0.1);
+        }
+
+        .q-num {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            line-height: 28px;
+            text-align: center;
+            border-radius: 50%;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #f1f3f5;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: none;
+        }
+
+        .btn-submit {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            width: 100%;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #3046c8;
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container survey-wrapper">
+    <div class="survey-header">
+        <h1>Katılım Formu</h1>
+        <p class="text-muted">Lütfen soruları eksiksiz doldurunuz.</p>
+    </div>
+
+    <form action="/kaydet" method="POST">
+
+        <div class="question-card">
+            <span class="q-num">1</span>
+            <label for="ad_soyad" class="form-label">Adınız ve Soyadınız?</label>
+            <input type="text" class="form-control" id="ad_soyad" name="ad_soyad" placeholder="Yanıtınız..." required>
+        </div>
+
+        <div class="question-card">
+            <span class="q-num">2</span>
+            <label class="form-label">Şu anki eğitim durumunuz nedir?</label>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="egitim" id="e1" value="Lise" required>
+                <label class="form-check-label" for="e1">Lise</label>
+            </div>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="egitim" id="e2" value="Lisans">
+                <label class="form-check-label" for="e2">Üniversite (Lisans/Önlisans)</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="egitim" id="e3" value="Mezun">
+                <label class="form-check-label" for="e3">Mezun / Çalışan</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <span class="q-num">3</span>
+            <label for="deneyim" class="form-label">Kodlama deneyiminiz kaç yıl?</label>
+            <select class="form-select" id="deneyim" name="deneyim" required>
+                <option value="" selected disabled>Seçiniz...</option>
+                <option value="0-1">0 - 1 Yıl</option>
+                <option value="1-3">1 - 3 Yıl</option>
+                <option value="3-5">3 - 5 Yıl</option>
+                <option value="5+">5 Yıldan fazla</option>
+            </select>
+        </div>
+
+        <div class="question-card">
+            <span class="q-num">4</span>
+            <label class="form-label">İlgilendiğiniz teknolojiler neler?</label>
+            <div class="row">
+                <div class="col-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="tech" value="Python" id="t1">
+                        <label class="form-check-label" for="t1">Python / Flask</label>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="tech" value="Frontend" id="t2">
+                        <label class="form-check-label" for="t2">HTML / CSS / JS</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <span class="q-num">5</span>
+            <label for="yas" class="form-label">Yaşınız?</label>
+            <input type="number" class="form-control" id="yas" name="yas" min="10" max="100" placeholder="Örn: 20" required>
+        </div>
+
+        <div class="question-card">
+            <span class="q-num">6</span>
+            <label for="mesaj" class="form-label">Bizimle paylaşmak istediğiniz bir not var mı?</label>
+            <textarea class="form-control" id="mesaj" name="mesaj" rows="4" placeholder="Görüşlerinizi yazın..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-submit">Bilgileri Güvenle Kaydet</button>
+
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
